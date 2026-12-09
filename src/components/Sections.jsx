@@ -3,13 +3,13 @@ import SignupForm from "./SignupForm.jsx";
 import { customers, features, steps, values } from "../data.js";
 
 // Reused section heading: small eyebrow, title, and a highlighted last word.
-function Heading({ eyebrow, title, highlight, as: Tag = "h2" }) {
+function Heading({ eyebrow, title, highlight }) {
   return (
     <>
       <p className="eyebrow">{eyebrow}</p>
-      <Tag>
+      <h2>
         {title} <span className="hl">{highlight}</span>
-      </Tag>
+      </h2>
     </>
   );
 }

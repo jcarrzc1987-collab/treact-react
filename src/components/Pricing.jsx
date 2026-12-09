@@ -1,17 +1,10 @@
 import { useState } from "react";
 import { plans, YEARLY_DISCOUNT } from "../data.js";
-
-const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
-
-// Price shown on a card for the chosen billing period.
-export function priceFor(monthly, billing) {
-  if (billing === "monthly") return monthly;
-  return Math.round(monthly * 12 * (1 - YEARLY_DISCOUNT) * 100) / 100;
-}
+import { priceFor, yearlySavings, money } from "../pricing.js";
 
 function PlanCard({ plan, billing }) {
   const price = priceFor(plan.monthly, billing);
-  const saved = Math.round((plan.monthly * 12 - price) * 100) / 100;
+  const saved = yearlySavings(plan.monthly);
 
   return (
     <div className={`plan ${plan.accent}`}>
@@ -24,7 +17,7 @@ function PlanCard({ plan, billing }) {
         </div>
       </div>
       <div className="plan-body">
-        <h4>{plan.audience}</h4>
+        <h3>{plan.audience}</h3>
         <ul>
           {plan.perks.map((perk) => (
             <li key={perk}>{perk}</li>
@@ -32,7 +25,7 @@ function PlanCard({ plan, billing }) {
         </ul>
       </div>
       <div className="plan-foot">
-        <button className="plan-btn" type="button">BUY NOW</button>
+        <a className="plan-btn" href="#hero">BUY NOW</a>
       </div>
     </div>
   );
